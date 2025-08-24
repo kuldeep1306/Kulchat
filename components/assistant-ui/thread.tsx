@@ -27,6 +27,23 @@ import { cn } from "@/lib/utils";
 import { MarkdownText } from "./markdown-text";
 import { ToolFallback } from "./tool-fallback";
 
+import { useTheme } from "next-themes";
+import { Sun, Moon } from "lucide-react";
+
+export function ThemeToggle() {
+  const { theme, setTheme } = useTheme();
+
+  return (
+    <button
+      onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
+      className="p-2 rounded"
+    >
+      {theme === "dark" ? <Sun /> : <Moon />}
+    </button>
+  );
+}
+
+
 export const Thread: FC = () => {
   return (
     <ThreadPrimitive.Root
@@ -200,17 +217,24 @@ const ComposerAction: FC = () => {
   return (
     // aui-composer-action-wrapper
     <div className="bg-muted border-border dark:border-muted-foreground/15 relative flex items-center justify-between rounded-b-2xl border-x border-b p-2">
-      <TooltipIconButton
-        tooltip="Attach file"
-        variant="ghost"
-        // aui-composer-attachment-button
-        className="hover:bg-foreground/15 dark:hover:bg-background/50 scale-115 p-3.5"
-        onClick={() => {
-          console.log("Attachment clicked - not implemented");
-        }}
-      >
-        <PlusIcon />
-      </TooltipIconButton>
+<TooltipIconButton
+  tooltip="Attach file"
+  onClick={() => {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.multiple = true; // allow multiple files
+    input.onchange = (e: Event) => {
+      const target = e.target as HTMLInputElement;
+      if (target.files) {
+        console.log("Selected files:", target.files);
+      }
+    };
+    input.click();
+  }}
+>
+  <PlusIcon />
+</TooltipIconButton>
+
 
       <ThreadPrimitive.If running={false}>
         <ComposerPrimitive.Send asChild>
